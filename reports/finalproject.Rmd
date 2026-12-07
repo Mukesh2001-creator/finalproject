@@ -23,7 +23,7 @@ If a particular variety outperforms other variety in terms of quality parameters
 # **Data Source and Preparation**
 ### Data Source
 The data were collected by our lab members including me at the Penn State Fruit Research and Extension Center (FREC) from apple variety evaluatiuon trial in Biglerville, Pennsylvania, during 2026 growing season. The data were collected from multiple blocks and include fruit quality characteristics from multiple apple varieties.
-The data were entered in Micrsoft Excel and include variables such as cultivars, fruit weight, DA meter reading, firmness, titrable acidity, and soluble sugar content (brix). The dataset is the part of my thesis research, only available for the course material and is not publicly available.
+The data were entered in Micrsoft Excel and include variables such as cultivars, fruit weight, DA meter reading, firmness, titrable acidity, and soluble sugar content (brix). The dataset is the part of my thesis research, and is private, so it is not publicly available.
 
 ### Data Preparation
 I will use packages readxl, dplyr, and tidyr. First I will read my Excel file.
