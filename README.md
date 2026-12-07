@@ -56,7 +56,7 @@ R packages:
 
 
 
-The data were collected by lab members of Dr. Serra. The data are part of my thesis research and are not included in this repository, but they will be provided upon request.
+The data were collected by lab members of Dr. Serra. The data are part of my thesis research and are not included in this repository, but they will be provided upon request. Contact Mukesh Pant (mqp6087@psu.edu) to request access.
 
 
 
@@ -68,7 +68,7 @@ The data were collected by lab members of Dr. Serra. The data are part of my the
 
 2. Install the packages listed above.
 
-3. Place `datafinal.xlsx` in `data/raw/`.
+3. Obtain data `datafinal.xlsx` from the author and place it in `data/raw/`.
 
 4. Open `reports/finalproject.Rmd` and click **Knit**.
 
