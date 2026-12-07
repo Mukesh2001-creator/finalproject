@@ -70,9 +70,9 @@ The data were collected by lab members of Dr. Serra. The data are part of my the
 
 3. Place `datafinal.xlsx` in `data/raw/`.
 
-4. Open `reports/finalproject.Rmd` and click \*\*Knit\*\*.
+4. Open `reports/finalproject.Rmd` and click **Knit**.
 
-5. The report writes `data/processed/apple\_clean.csv` and opens the HTML report.
+5. The report writes `data/processed/apple_clean.csv` and opens the HTML report.
 
 
 
@@ -84,5 +84,5 @@ The data were collected by lab members of Dr. Serra. The data are part of my the
 
 - The two firmness readings were averaged into one `firmness` column.
 
-- Rows with missing values were removed with `drop\_na()`.
+- Rows with missing values were removed with `drop_na()`.
 
