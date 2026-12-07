@@ -1,0 +1,26 @@
+---
+title: "Final Project"
+author: "Mukesh Pant"
+date: "2026-12-07"
+output:
+  html_document:
+    toc: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Question and background
+
+The questions that my data can answer are:
+
+1. Which apple variety in this dataset has the highest overall fruit quality based on SSC, firmness, fruit eight, acidity, and DA meter readings? 
+2. Is there any relationship between various parameters such as DA meter reading and Soluble Sugar Content (SSC) in the dataset?
+3. Which apple variety shows greater post-harvest storage potential shown by associated characters such as higher firmness and favorable DA meter readings?
+
+These questions matter because it is very much important to know which apple variety is superior in terms of quality so that farmers can grow such varieties to maximize their profitability and productivity. They are also important to find any relationship between the multiple parameters and to find variety which can be stored for long period of time in cold storage that meets market demand.
+
+If a particular variety outperforms other variety in terms of quality parameters such as higher SSC, weight, firmness, and lower acidity, then that variety would be considered as superior. Similarly, if there is a positive correlation between DA meter reading and SSC, then those parameters would considered to be related. 
+
+
