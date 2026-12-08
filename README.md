@@ -87,6 +87,5 @@ The data were collected by members of Dr. Sara Serra's lab at the FREC. The data
 - The two firmness readings were averaged into one `firmness` column.
 
 - Rows with missing values were removed with `drop_na()`.
-
 -The cleaned dataset was saved as `apple_clean.rds` to help subsequent scripts.
 
