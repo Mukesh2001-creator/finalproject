@@ -76,17 +76,16 @@ apple_clean <- apple %>%
   drop_na()
 ```
 
-Now, I will save csv format of my cleaned data in "Processed" folder in my local repository.
-```{r}
-write.csv(
-  apple_clean,
-  "../data/processed/apple_clean.csv",
-  row.names = FALSE)
-```
 
 To see how my cleaned data looked
 ```{r}
-data_clean <- read.csv("../data/processed/apple_clean.csv")
-names(data_clean)
-summary(data_clean)
+names(apple_clean)
+summary(apple_clean)
+```
+To save RDS copy
+```{r}
+saveRDS(
+  apple_clean,
+  "../data/processed/apple_clean.rds"
+)
 ```
