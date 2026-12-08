@@ -12,7 +12,7 @@ output:
 
 The questions that my data can answer are:
 
-1. Which apple variety in this dataset has the highest overall fruit quality based on SSC, firmness, fruit eight, acidity, and DA meter readings? 
+1. Which apple variety in this dataset has the highest overall fruit quality based on SSC, firmness, fruit weight, acidity, and DA meter readings? 
 2. Is there any relationship between various parameters such as DA meter reading and Soluble Sugar Content (SSC) in the dataset?
 3. Which apple variety shows greater post-harvest storage potential shown by associated characters such as higher firmness and favorable DA meter readings?
 
@@ -26,66 +26,15 @@ The data were collected by our lab members including me at the Penn State Fruit 
 The data were entered in Micrsoft Excel and include variables such as cultivars, fruit weight, DA meter reading, firmness, titrable acidity, and soluble sugar content (brix). The dataset is the part of my thesis research, and is private, so it is not publicly available.
 
 ### Data Preparation
-I will use packages readxl, dplyr, and tidyr. First I will read my Excel file.
+Data preparation was completed in the script `01_data_cleaning.R`. 
+
+Since the column names were not clear in my raw data, they were renamed to shorter and more consistent names for analysis. The two firmness measurements `firmness_1` and `firmness_2` were averaged and moved to a new column `firmness`. Some observations contained missing values and were removed because rows with incomplete observations will give inconsistent results.
+
+The cleaned dataset was saved as `apple_clean.rds` and was imported into this report for analysis.
 
 ```{r}
-library(readxl)
-library(dplyr)
-library(tidyr)
-apple <- read_excel("../data/raw/datafinal.xlsx")
-```
-
-To see the summary of my data
-```{r}
-names(apple)
-summary(apple)
-colSums(is.na(apple))
-```
-
-Since the column name is not clear in my raw data. So, I will rename the column names to something easier to work with.
-
-```{r}
-apple <- apple %>%
-  rename(
-    da = `DA meter`,
-    weight_g = Weight,
-    size_mm = `Size (mm)`,
-    color_percent = `Color%`,
-    color_intensity = `Color Int`,
-    firmness_1 = Firm1,
-    firmness_2 = Firm2,
-    seed_color = `Seed Color`,
-    ssc = brix,
-    starch_index = starch,
-    ta = `Titrable Acidity`
-  )
-```
-
-Since there are two firmness data (firmness_1 and firmness_2), I will average them and create a new column "firmness" and remove firmness_1 and firmnesss_2 columns
-```{r}
-apple <- apple %>%
-  mutate(
-    firmness = (firmness_1 + firmness_2) / 2
-  ) %>%
-  select(-firmness_1, -firmness_2)
-```
-
-My dataset contains some missing values, so I will remove rows with missing value
-```{r}
-apple_clean <- apple %>%
-  drop_na()
-```
-
-
-To see how my cleaned data looked
-```{r}
-names(apple_clean)
-summary(apple_clean)
-```
-To save RDS copy
-```{r}
-saveRDS(
-  apple_clean,
+apple_clean <- readRDS(
   "../data/processed/apple_clean.rds"
 )
 ```
+

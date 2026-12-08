@@ -375,7 +375,7 @@ Preparation</a></li>
 <p>The questions that my data can answer are:</p>
 <ol style="list-style-type: decimal">
 <li>Which apple variety in this dataset has the highest overall fruit
-quality based on SSC, firmness, fruit eight, acidity, and DA meter
+quality based on SSC, firmness, fruit weight, acidity, and DA meter
 readings?</li>
 <li>Is there any relationship between various parameters such as DA
 meter reading and Soluble Sugar Content (SSC) in the dataset?</li>
@@ -411,118 +411,18 @@ private, so it is not publicly available.</p>
 </div>
 <div id="data-preparation" class="section level3">
 <h3>Data Preparation</h3>
-<p>I will use packages readxl, dplyr, and tidyr. First I will read my
-Excel file.</p>
-<pre class="r"><code>library(readxl)
-library(dplyr)</code></pre>
-<pre><code>## 
-## Attaching package: &#39;dplyr&#39;</code></pre>
-<pre><code>## The following objects are masked from &#39;package:stats&#39;:
-## 
-##     filter, lag</code></pre>
-<pre><code>## The following objects are masked from &#39;package:base&#39;:
-## 
-##     intersect, setdiff, setequal, union</code></pre>
-<pre class="r"><code>library(tidyr)
-apple &lt;- read_excel(&quot;../data/raw/datafinal.xlsx&quot;)</code></pre>
-<p>To see the summary of my data</p>
-<pre class="r"><code>names(apple)</code></pre>
-<pre><code>##  [1] &quot;block&quot;            &quot;variety&quot;          &quot;DA meter&quot;         &quot;Weight&quot;          
-##  [5] &quot;Size (mm)&quot;        &quot;Color%&quot;           &quot;Color Int&quot;        &quot;Firm1&quot;           
-##  [9] &quot;Firm2&quot;            &quot;Seed Color&quot;       &quot;brix&quot;             &quot;starch&quot;          
-## [13] &quot;Titrable Acidity&quot;</code></pre>
-<pre class="r"><code>summary(apple)</code></pre>
-<pre><code>##        block          variety       DA meter          Weight     
-##  Length   :100   Length   :100   Min.   :0.0900   Min.   :150.0  
-##  N.unique :  4   N.unique :  5   1st Qu.:0.1300   1st Qu.:192.2  
-##  N.blank  :  0   N.blank  :  0   Median :0.2200   Median :214.0  
-##  Min.nchar:  1   Min.nchar:  4   Mean   :0.2236   Mean   :219.9  
-##  Max.nchar:  1   Max.nchar: 12   3rd Qu.:0.3000   3rd Qu.:229.0  
-##                                  Max.   :0.5400   Max.   :333.0  
-##                                  NAs    :2                       
-##    Size (mm)        Color%        Color Int         Firm1           Firm2      
-##  Min.   :63.0   Min.   :30.00   Min.   :0.750   Min.   :5.080   Min.   :6.250  
-##  1st Qu.:70.0   1st Qu.:38.75   1st Qu.:1.250   1st Qu.:5.780   1st Qu.:6.950  
-##  Median :71.0   Median :45.00   Median :1.500   Median :6.980   Median :7.500  
-##  Mean   :71.6   Mean   :46.90   Mean   :1.505   Mean   :6.964   Mean   :7.645  
-##  3rd Qu.:74.0   3rd Qu.:60.00   3rd Qu.:1.750   3rd Qu.:7.500   3rd Qu.:8.200  
-##  Max.   :81.0   Max.   :85.00   Max.   :2.500   Max.   :8.700   Max.   :9.300  
-##                                                                                
-##      Seed Color       brix           starch     Titrable Acidity
-##  Length   :100   Min.   :10.01   Min.   :1.00   Min.   :0.020   
-##  N.unique :  2   1st Qu.:12.40   1st Qu.:2.00   1st Qu.:0.170   
-##  N.blank  :  0   Median :12.60   Median :2.00   Median :0.220   
-##  Min.nchar:  5   Mean   :12.55   Mean   :2.66   Mean   :0.202   
-##  Max.nchar: 11   3rd Qu.:12.82   3rd Qu.:4.00   3rd Qu.:0.230   
-##                  Max.   :13.40   Max.   :4.00   Max.   :0.340   
-##                                                 NAs    :1</code></pre>
-<pre class="r"><code>colSums(is.na(apple))</code></pre>
-<pre><code>##            block          variety         DA meter           Weight 
-##                0                0                2                0 
-##        Size (mm)           Color%        Color Int            Firm1 
-##                0                0                0                0 
-##            Firm2       Seed Color             brix           starch 
-##                0                0                0                0 
-## Titrable Acidity 
-##                1</code></pre>
-<p>Since the column name is not clear in my raw data. So, I will rename
-the column names to something easier to work with.</p>
-<pre class="r"><code>apple &lt;- apple %&gt;%
-  rename(
-    da = `DA meter`,
-    weight_g = Weight,
-    size_mm = `Size (mm)`,
-    color_percent = `Color%`,
-    color_intensity = `Color Int`,
-    firmness_1 = Firm1,
-    firmness_2 = Firm2,
-    seed_color = `Seed Color`,
-    ssc = brix,
-    starch_index = starch,
-    ta = `Titrable Acidity`
-  )</code></pre>
-<p>Since there are two firmness data (firmness_1 and firmness_2), I will
-average them and create a new column “firmness” and remove firmness_1
-and firmnesss_2 columns</p>
-<pre class="r"><code>apple &lt;- apple %&gt;%
-  mutate(
-    firmness = (firmness_1 + firmness_2) / 2
-  ) %&gt;%
-  select(-firmness_1, -firmness_2)</code></pre>
-<p>My dataset contains some missing values, so I will remove rows with
-missing value</p>
-<pre class="r"><code>apple_clean &lt;- apple %&gt;%
-  drop_na()</code></pre>
-<p>To see how my cleaned data looked</p>
-<pre class="r"><code>names(apple_clean)</code></pre>
-<pre><code>##  [1] &quot;block&quot;           &quot;variety&quot;         &quot;da&quot;              &quot;weight_g&quot;       
-##  [5] &quot;size_mm&quot;         &quot;color_percent&quot;   &quot;color_intensity&quot; &quot;seed_color&quot;     
-##  [9] &quot;ssc&quot;             &quot;starch_index&quot;    &quot;ta&quot;              &quot;firmness&quot;</code></pre>
-<pre class="r"><code>summary(apple_clean)</code></pre>
-<pre><code>##        block         variety         da            weight_g        size_mm     
-##  Length   :97   Length   :97   Min.   :0.0900   Min.   :150.0   Min.   :63.00  
-##  N.unique : 4   N.unique : 5   1st Qu.:0.1300   1st Qu.:199.0   1st Qu.:70.00  
-##  N.blank  : 0   N.blank  : 0   Median :0.2200   Median :214.0   Median :71.00  
-##  Min.nchar: 1   Min.nchar: 4   Mean   :0.2236   Mean   :220.8   Mean   :71.64  
-##  Max.nchar: 1   Max.nchar:12   3rd Qu.:0.3000   3rd Qu.:229.0   3rd Qu.:74.00  
-##                                Max.   :0.5400   Max.   :333.0   Max.   :81.00  
-##  color_percent  color_intensity     seed_color      ssc         starch_index 
-##  Min.   :30.0   Min.   :0.750   Length   :97   Min.   :10.01   Min.   :1.00  
-##  1st Qu.:35.0   1st Qu.:1.250   N.unique : 2   1st Qu.:12.40   1st Qu.:2.00  
-##  Median :45.0   Median :1.500   N.blank  : 0   Median :12.60   Median :2.00  
-##  Mean   :46.6   Mean   :1.492   Min.nchar: 5   Mean   :12.56   Mean   :2.66  
-##  3rd Qu.:60.0   3rd Qu.:1.750   Max.nchar:11   3rd Qu.:12.90   3rd Qu.:4.00  
-##  Max.   :85.0   Max.   :2.500                  Max.   :13.40   Max.   :4.00  
-##        ta            firmness    
-##  Min.   :0.0200   Min.   :5.665  
-##  1st Qu.:0.1700   1st Qu.:6.765  
-##  Median :0.2200   Median :7.215  
-##  Mean   :0.2027   Mean   :7.283  
-##  3rd Qu.:0.2300   3rd Qu.:7.865  
-##  Max.   :0.3400   Max.   :9.000</code></pre>
-<p>To save RDS copy</p>
-<pre class="r"><code>saveRDS(
-  apple_clean,
+<p>Data preparation was completed in the script
+<code>01_data_cleaning.R</code>.</p>
+<p>Since the column names were not clear in my raw data, they were
+renamed to shorter and more consistent names for analysis. The two
+firmness measurements <code>firmness_1</code> and
+<code>firmness_2</code> were averaged and moved to a new column
+<code>firmness</code>. Some observations contained missing values and
+were removed because rows with incomplete observations will give
+inconsistent results.</p>
+<p>The cleaned dataset was saved as <code>apple_clean.rds</code> and was
+imported into this report for analysis.</p>
+<pre class="r"><code>apple_clean &lt;- readRDS(
   &quot;../data/processed/apple_clean.rds&quot;
 )</code></pre>
 </div>
