@@ -2,7 +2,7 @@
 
 
 
-This project analyzes fruit-quality measurements from an apple variety trial at the Penn State Fruit Research and Extension Center, Biglerville, PA, during the 2026 growing season. It addresses:
+This project analyzes fruit-quality measurements from an apple variety trial at the Penn State Fruit Research and Extension Center (FREC), Biglerville, PA, during the 2026 growing season. It addresses:
 
 
 
@@ -20,7 +20,7 @@ This project analyzes fruit-quality measurements from an apple variety trial at 
 
 - `data/raw/`: Original Excel file (restricted thesis data)
 
-- `data/processed/`: Cleaned RDS data (not included)
+- `data/processed/`: Path where `apple_clean.rds`is generated after running `01_data_cleaning.R`   (not included)
 
 - `reports/`: R Markdown report (`finalproject.Rmd`)
 
@@ -56,7 +56,7 @@ R packages:
 
 
 
-The data were collected by lab members of Dr. Serra. The data are part of my thesis research and are not included in this repository, but they will be provided upon request. Contact Mukesh Pant (mqp6087@psu.edu) to request access.
+The data were collected by members of Dr. Sara Serra's lab at the FREC. The data are part of the author's thesis research; they are not publicly available in this repository. Researchers interested in reproducing the analysis will be provided the data upon request by contacting Mukesh Pant (mqp6087@psu.edu).
 
 
 
@@ -70,7 +70,7 @@ The data were collected by lab members of Dr. Serra. The data are part of my the
 
 3. Obtain the data `datafinal.xlsx` from the author and place it in `data/raw/`.
 
-4. Run `scripts/01_data_cleaning.R` to create the cleaned dataset `data/processed/apple_clean.rds`
+4. Run `scripts/01_data_cleaning.R` to create the cleaned dataset `data/processed/apple_clean.rds`.
 
 5. Open `reports/finalproject.Rmd` and click **Knit**.
 
@@ -87,5 +87,6 @@ The data were collected by lab members of Dr. Serra. The data are part of my the
 - The two firmness readings were averaged into one `firmness` column.
 
 - Rows with missing values were removed with `drop_na()`.
--The cleaned dataset was saved as `apple_clean.rds` to help subsequent scripts
+
+-The cleaned dataset was saved as `apple_clean.rds` to help subsequent scripts.
 
