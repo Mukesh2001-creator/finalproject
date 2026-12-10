@@ -56,3 +56,90 @@ ggsave(
 )
 
 #To answer question two:To know the relationship between DA and SSC
+correlation_result <- cor.test(
+  apple_clean$da,
+  apple_clean$ssc
+)
+
+correlation_result
+
+#Save the correlation result
+saveRDS(
+  correlation_result,
+  "../output/correlation_result.rds"
+)
+
+#Create a correlation graph between DA and SSC
+plot2 <- ggplot(
+  apple_clean,
+  aes(
+    x = da,
+    y = ssc
+  )
+) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(
+    method = "lm",
+    color = "red"
+  ) +
+  labs(
+    title = "Relationship Between DA Meter Reading and SSC",
+    x = "DA Meter Reading",
+    y = "SSC (°Brix)"
+  )
+
+plot2
+
+#Save the plot
+ggsave(
+  "../output/plot2_DA_SSC.png",
+  plot2,
+  width = 8,
+  height = 5
+)
+
+#To answer question 3: Storage potential of different varieties
+storage_summary <- apple_clean %>%
+  group_by(variety) %>%
+  summarise(
+    mean_firmness = mean(firmness),
+    mean_da = mean(da)
+  )
+storage_summary
+
+#Save the summary
+saveRDS(
+  storage_summary,
+  "../output/storage_summary.rds"
+)
+
+#Create plot 3
+plot3 <- ggplot(
+  storage_summary,
+  aes(
+    x = mean_da,
+    y = mean_firmness,
+    label = variety
+  )
+) +
+  geom_point(
+    size = 4,
+    color = "darkgreen"
+  ) +
+  geom_text(vjust = -0.5) +
+  labs(
+    title = "Storage Potential of Apple Varieties",
+    x = "Average DA Reading",
+    y = "Average Firmness"
+  )
+
+plot3
+
+#Save the plot 3
+ggsave(
+  "../output/plot3_storage.png",
+  plot3,
+  width = 8,
+  height = 5
+)
+

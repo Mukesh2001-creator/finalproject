@@ -66,35 +66,40 @@ To estimate post-harvest storage potential, average firmness and DA meter readin
 ```{r, echo=FALSE}
 knitr::include_graphics("../output/plot1_ssc.png")
 ```
-
+**Figure 1.** Average soluble solids content (SSC) of the apple varieties evaluated in this study.
 ```{r, echo=FALSE}
 knitr::include_graphics("../output/plot2_DA_SSC.png")
 ```
-
+**Figure 2.** Relationship between DA meter reading and SSC. The red line represents the fitted linear regression.
 ```{r, echo=FALSE}
 knitr::include_graphics("../output/plot3_storage.png")
 ```
+**Figure 3.** Average firmness and DA meter readings used to estimate post-harvest storage potential.
 
 ### Tables
+
 ```{r}
 quality_summary
 ```
+**Table 1.** Average fruit quality characteristics for each apple variety used to evaluate overall fruit quality.
 ```{r}
 storage_summary
 ```
+**Table 2.** Average firmness and DA meter readings for each apple variety used to estimate post-harvest storage potential.
 
-## **Results**
 
-1.Average fruit quality characteristics were calculated for each apple variety. Granny Smith had the highest average Soluble Solid Content (SSC;12.68°brix), while Honeycrisp had the highest average firmness (7.43). Gala produced the largest fruit, with average weight of 230.16 g per fruit.
+# **Results**
+
+1.Average fruit quality characteristics were calculated for each apple variety. As shown in **Figure 1**, Granny Smith had the highest SSC, whereas Gala produced the largest fruit.Granny Smith had the highest average Soluble Solid Content (SSC;12.68°brix), while Honeycrisp had the highest average firmness (7.43). Gala produced the largest fruit, with average weight of 230.16 g per fruit.
 
 No single variety ranked highest for all quality traits. However, Gala consistently exhibitted high SSC (12.60°brix), high firmness (7.26), and the greatest fruit weight amonf all varieties. In addition, Gala had comparatively low titrable acidity (0.193), similar to Evercrisp amd lower than Honeycrisp and Granny Smith.
 
 Considering all measured quality traits, Gala showed the most balanced combination of fruit size, sweetness, firmness, and acidity, suggesting superior overall fruit quality among the varieties included in the study.
 
-2.The relationship between DA meter reading and soluble solids content (SSC) was evaluated using Pearson correlation analysis and a scatterplot with a regression line. The scatterplot showed a flat regression line, indicating little change in SSC as DA meter readings increased.
+2.The relationship between DA meter reading and soluble solids content (SSC) was evaluated using Pearson correlation analysis and a scatterplot with a regression line as shown in **Figure 2**. The scatterplot showed a flat regression line, indicating little change in SSC as DA meter readings increased.
 
 Pearson correlation analysis showed a very weak positive correlation between DA meter reading and SSC (r = 0.041). The relationship was not statistically significant (p = 0.687). These results indicate that DA meter readings were not strongly associated with SSC in this dataset.
 
 Therefore, there is a weak relationship between DA meter reading and SSC among the apple varieties included in this study. Although the regression line showed a slight positive trend, the relationship was very weak.
 
-3.Based on average firmness and DA meter readings, Honeycrisp showed the greatest post-harvest storage potential, with the highest firmness (7.43) and a relatively high DA meter reading (0.238). Fuji also demonstrated good storage potential because it had a high firmness (7.18) and the highest DA meter reading (0.246). Therefore, Honeycrisp and Fuji are seem to be the best varieties for long-term storage among the varieties evaluated.
+3.Based on average firmness and DA meter readings in **Figure 3**, Honeycrisp showed the greatest post-harvest storage potential, with the highest firmness (7.43) and a relatively high DA meter reading (0.238). Fuji also demonstrated good storage potential because it had a high firmness (7.18) and the highest DA meter reading (0.246). Therefore, Honeycrisp and Fuji are seem to be the best varieties for long-term storage among the varieties evaluated.
