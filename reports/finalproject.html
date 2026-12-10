@@ -375,6 +375,13 @@ R</strong></a></li>
 <li><a href="#tables" id="toc-tables">Tables</a></li>
 </ul></li>
 <li><a href="#results" id="toc-results"><strong>Results</strong></a></li>
+<li><a href="#discussion-and-limitations" id="toc-discussion-and-limitations"><strong>Discussion and
+Limitations</strong></a>
+<ul>
+<li><a href="#discussion" id="toc-discussion">Discussion</a></li>
+<li><a href="#limitations" id="toc-limitations">Limitations</a></li>
+</ul></li>
+<li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
 </ul>
 </div>
 
@@ -430,20 +437,6 @@ were removed because rows with incomplete observations will give
 inconsistent results.</p>
 <p>The cleaned dataset was saved as <code>apple_clean.rds</code> and was
 imported into this report for analysis.</p>
-<pre class="r"><code>apple_clean &lt;- readRDS(
-  &quot;../data/processed/apple_clean.rds&quot;
-)</code></pre>
-<pre class="r"><code>quality_summary &lt;- readRDS(
-  &quot;../output/quality_summary.rds&quot;
-)
-
-storage_summary &lt;- readRDS(
-  &quot;../output/storage_summary.rds&quot;
-)
-
-correlation_result &lt;- readRDS(
-  &quot;../output/correlation_result.rds&quot;
-)</code></pre>
 </div>
 </div>
 <div id="analysis-in-r" class="section level1">
@@ -475,34 +468,124 @@ to estimate post-harvest storage potential.</p>
 </div>
 <div id="tables" class="section level3">
 <h3>Tables</h3>
-<pre class="r"><code>quality_summary</code></pre>
-<pre><code>##        variety mean_ssc mean_firmness mean_weight   mean_da   mean_ta  n
-## 1    Evercrisp 12.59333      7.066667    216.4667 0.1953333 0.1926667 15
-## 2         Fuji 12.35368      7.178947    213.6316 0.2457895 0.2000000 19
-## 3         Gala 12.60000      7.252632    230.1579 0.2178947 0.1926316 19
-## 4 Granny Smith 12.68000      7.392500    225.1000 0.2120000 0.2120000 20
-## 5   Honeycrisp 12.56250      7.433333    218.2917 0.2379167 0.2112500 24</code></pre>
 <p><strong>Table 1.</strong> Average fruit quality characteristics for
 each apple variety used to evaluate overall fruit quality.</p>
-<pre class="r"><code>storage_summary</code></pre>
-<pre><code>##        variety mean_firmness   mean_da
-## 1    Evercrisp      7.066667 0.1953333
-## 2         Fuji      7.178947 0.2457895
-## 3         Gala      7.252632 0.2178947
-## 4 Granny Smith      7.392500 0.2120000
-## 5   Honeycrisp      7.433333 0.2379167</code></pre>
+<table>
+<colgroup>
+<col width="19%" />
+<col width="13%" />
+<col width="20%" />
+<col width="17%" />
+<col width="11%" />
+<col width="11%" />
+<col width="4%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">variety</th>
+<th align="right">mean_ssc</th>
+<th align="right">mean_firmness</th>
+<th align="right">mean_weight</th>
+<th align="right">mean_da</th>
+<th align="right">mean_ta</th>
+<th align="right">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Evercrisp</td>
+<td align="right">12.59</td>
+<td align="right">7.07</td>
+<td align="right">216.47</td>
+<td align="right">0.20</td>
+<td align="right">0.19</td>
+<td align="right">15</td>
+</tr>
+<tr class="even">
+<td align="left">Fuji</td>
+<td align="right">12.35</td>
+<td align="right">7.18</td>
+<td align="right">213.63</td>
+<td align="right">0.25</td>
+<td align="right">0.20</td>
+<td align="right">19</td>
+</tr>
+<tr class="odd">
+<td align="left">Gala</td>
+<td align="right">12.60</td>
+<td align="right">7.25</td>
+<td align="right">230.16</td>
+<td align="right">0.22</td>
+<td align="right">0.19</td>
+<td align="right">19</td>
+</tr>
+<tr class="even">
+<td align="left">Granny Smith</td>
+<td align="right">12.68</td>
+<td align="right">7.39</td>
+<td align="right">225.10</td>
+<td align="right">0.21</td>
+<td align="right">0.21</td>
+<td align="right">20</td>
+</tr>
+<tr class="odd">
+<td align="left">Honeycrisp</td>
+<td align="right">12.56</td>
+<td align="right">7.43</td>
+<td align="right">218.29</td>
+<td align="right">0.24</td>
+<td align="right">0.21</td>
+<td align="right">24</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Table 2.</strong> Average firmness and DA meter readings for
 each apple variety used to estimate post-harvest storage potential.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">variety</th>
+<th align="right">mean_firmness</th>
+<th align="right">mean_da</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Evercrisp</td>
+<td align="right">7.07</td>
+<td align="right">0.20</td>
+</tr>
+<tr class="even">
+<td align="left">Fuji</td>
+<td align="right">7.18</td>
+<td align="right">0.25</td>
+</tr>
+<tr class="odd">
+<td align="left">Gala</td>
+<td align="right">7.25</td>
+<td align="right">0.22</td>
+</tr>
+<tr class="even">
+<td align="left">Granny Smith</td>
+<td align="right">7.39</td>
+<td align="right">0.21</td>
+</tr>
+<tr class="odd">
+<td align="left">Honeycrisp</td>
+<td align="right">7.43</td>
+<td align="right">0.24</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div id="results" class="section level1">
 <h1><strong>Results</strong></h1>
 <p>1.Average fruit quality characteristics were calculated for each
 apple variety. As shown in <strong>Figure 1</strong>, Granny Smith had
-the highest SSC, whereas Gala produced the largest fruit.Granny Smith
-had the highest average Soluble Solid Content (SSC;12.68°brix), while
-Honeycrisp had the highest average firmness (7.43). Gala produced the
-largest fruit, with average weight of 230.16 g per fruit.</p>
+the highest average SSC (12.68°Brix), while Honeycrisp had the highest
+average firmness (7.43). Gala produced the largest fruit, with average
+weight of 230.16 g per fruit.</p>
 <p>No single variety ranked highest for all quality traits. However,
 Gala consistently exhibitted high SSC (12.60°brix), high firmness
 (7.26), and the greatest fruit weight amonf all varieties. In addition,
@@ -519,9 +602,7 @@ scatterplot with a regression line as shown in <strong>Figure
 little change in SSC as DA meter readings increased.</p>
 <p>Pearson correlation analysis showed a very weak positive correlation
 between DA meter reading and SSC (r = 0.041). The relationship was not
-statistically significant (p = 0.687). These results indicate that DA
-meter readings were not strongly associated with SSC in this
-dataset.</p>
+statistically significant (p = 0.687).</p>
 <p>Therefore, there is a weak relationship between DA meter reading and
 SSC among the apple varieties included in this study. Although the
 regression line showed a slight positive trend, the relationship was
@@ -533,6 +614,56 @@ meter reading (0.238). Fuji also demonstrated good storage potential
 because it had a high firmness (7.18) and the highest DA meter reading
 (0.246). Therefore, Honeycrisp and Fuji are seem to be the best
 varieties for long-term storage among the varieties evaluated.</p>
+</div>
+<div id="discussion-and-limitations" class="section level1">
+<h1><strong>Discussion and Limitations</strong></h1>
+<div id="discussion" class="section level2">
+<h2>Discussion</h2>
+<p>The results suggest that Gala had the best overall fruit quality
+among all the apple varieties evaluated in this study. Although Granny
+Smith had the highest SSC and Honeycrisp had the highest firmness, Gala
+showed a balanced combination of high SSC, high firmness, the greatest
+fruit weight, and relatively low titratable acidity. Therefore, Gala is
+appear to provide the most desirable combination of fruit quality
+characteristics among the other varieties included in this study.</p>
+<p>No clear relationship was found between DA meter reading and SSC. The
+correlation between the two variables was very weak (r = 0.041) and was
+not statistically significant (p = 0.687). This suggests that DA meter
+readings alone may not be a reliable indicator of SSC across the apple
+varieties evaluated in this study. However, this result only indicates
+that no meaningful association was observed in this dataset.</p>
+<p>Based on firmness and DA meter readings, Honeycrisp and Fuji appeared
+to have the greatest post-harvest storage potential. These varieties
+maintained relatively high firmness and favorable DA values, traits that
+are commonly associated with improved storage performance.</p>
+</div>
+<div id="limitations" class="section level2">
+<h2>Limitations</h2>
+<p>One limitation of this study is that the data were collected during a
+single growing season (2026) at one location, the Penn State Fruit
+Research and Extension Center (FREC) in Biglerville, Pennsylvania. Fruit
+quality characteristics may differ across years and environments because
+of variations in weather conditions, genetic and environmental
+interactions, orchard management practices, and crop load.</p>
+<p>A second limitation is that storage potential was not measured
+directly through long-term storage trials. Instead, storage potential
+was estimated using firmness and DA meter readings. Therefore, the
+conclusions regarding storage performance should be interpreted as
+indicators only rather than direct measurements of storage life.</p>
+<p>Future research should evaluate these apple varieties across multiple
+growing seasons and locations to determine whether the observed fruit
+quality differences are consistent over time and locations. In addition,
+controlled storage experiments should be conducted to directly measure
+storage performance and validate the storage potential.</p>
+</div>
+</div>
+<div id="conclusion" class="section level1">
+<h1>Conclusion</h1>
+<p>Gala exhibited the most balanced combination of fruit quality traits
+among the varieties evaluated. No clear relationship was found between
+DA meter readings and SSC. Honeycrisp and Fuji appeared to have the
+greatest post-harvest storage potential based on firmness and DA meter
+readings.</p>
 </div>
 
 

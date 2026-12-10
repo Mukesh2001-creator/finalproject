@@ -32,26 +32,12 @@ Since the column names were not clear in my raw data, they were renamed to short
 
 The cleaned dataset was saved as `apple_clean.rds` and was imported into this report for analysis.
 
-```{r}
-apple_clean <- readRDS(
-  "../data/processed/apple_clean.rds"
-)
-```
+```{r, include=FALSE}
+apple_clean <- readRDS("../data/processed/apple_clean.rds")
 
-
-
-```{r}
-quality_summary <- readRDS(
-  "../output/quality_summary.rds"
-)
-
-storage_summary <- readRDS(
-  "../output/storage_summary.rds"
-)
-
-correlation_result <- readRDS(
-  "../output/correlation_result.rds"
-)
+quality_summary <- readRDS("../output/quality_summary.rds")
+storage_summary <- readRDS("../output/storage_summary.rds")
+correlation_result <- readRDS("../output/correlation_result.rds")
 ```
 
 # **Analysis in R**
@@ -78,19 +64,21 @@ knitr::include_graphics("../output/plot3_storage.png")
 
 ### Tables
 
-```{r}
-quality_summary
-```
 **Table 1.** Average fruit quality characteristics for each apple variety used to evaluate overall fruit quality.
-```{r}
-storage_summary
+
+```{r, echo=FALSE}
+knitr::kable(quality_summary, digits = 2)
 ```
+
 **Table 2.** Average firmness and DA meter readings for each apple variety used to estimate post-harvest storage potential.
 
+```{r, echo=FALSE}
+knitr::kable(storage_summary, digits = 2)
+```
 
 # **Results**
 
-1.Average fruit quality characteristics were calculated for each apple variety. As shown in **Figure 1**, Granny Smith had the highest SSC, whereas Gala produced the largest fruit.Granny Smith had the highest average Soluble Solid Content (SSC;12.68°brix), while Honeycrisp had the highest average firmness (7.43). Gala produced the largest fruit, with average weight of 230.16 g per fruit.
+1.Average fruit quality characteristics were calculated for each apple variety. As shown in **Figure 1**, Granny Smith had the highest average SSC (12.68°Brix), while Honeycrisp had the highest average firmness (7.43). Gala produced the largest fruit, with average weight of 230.16 g per fruit.
 
 No single variety ranked highest for all quality traits. However, Gala consistently exhibitted high SSC (12.60°brix), high firmness (7.26), and the greatest fruit weight amonf all varieties. In addition, Gala had comparatively low titrable acidity (0.193), similar to Evercrisp amd lower than Honeycrisp and Granny Smith.
 
@@ -98,8 +86,26 @@ Considering all measured quality traits, Gala showed the most balanced combinati
 
 2.The relationship between DA meter reading and soluble solids content (SSC) was evaluated using Pearson correlation analysis and a scatterplot with a regression line as shown in **Figure 2**. The scatterplot showed a flat regression line, indicating little change in SSC as DA meter readings increased.
 
-Pearson correlation analysis showed a very weak positive correlation between DA meter reading and SSC (r = 0.041). The relationship was not statistically significant (p = 0.687). These results indicate that DA meter readings were not strongly associated with SSC in this dataset.
+Pearson correlation analysis showed a very weak positive correlation between DA meter reading and SSC (r = `r round(correlation_result$estimate, 3)`). The relationship was not statistically significant (p = `r round(correlation_result$p.value, 3)`).
 
 Therefore, there is a weak relationship between DA meter reading and SSC among the apple varieties included in this study. Although the regression line showed a slight positive trend, the relationship was very weak.
 
 3.Based on average firmness and DA meter readings in **Figure 3**, Honeycrisp showed the greatest post-harvest storage potential, with the highest firmness (7.43) and a relatively high DA meter reading (0.238). Fuji also demonstrated good storage potential because it had a high firmness (7.18) and the highest DA meter reading (0.246). Therefore, Honeycrisp and Fuji are seem to be the best varieties for long-term storage among the varieties evaluated.
+
+# **Discussion and Limitations**
+## Discussion
+The results suggest that Gala had the best overall fruit quality among all the apple varieties evaluated in this study. Although Granny Smith had the highest SSC and Honeycrisp had the highest firmness, Gala showed a balanced combination of high SSC, high firmness, the greatest fruit weight, and relatively low titratable acidity. Therefore, Gala is appear to provide the most desirable combination of fruit quality characteristics among the other varieties included in this study.
+
+No clear relationship was found between DA meter reading and SSC. The correlation between the two variables was very weak (r = 0.041) and was not statistically significant (p = 0.687). This suggests that DA meter readings alone may not be a reliable indicator of SSC across the apple varieties evaluated in this study. However, this result only indicates that no meaningful association was observed in this dataset.
+
+Based on firmness and DA meter readings, Honeycrisp and Fuji appeared to have the greatest post-harvest storage potential. These varieties maintained relatively high firmness and favorable DA values, traits that are commonly associated with improved storage performance.
+
+## Limitations
+One limitation of this study is that the data were collected during a single growing season (2026) at one location, the Penn State Fruit Research and Extension Center (FREC) in Biglerville, Pennsylvania. Fruit quality characteristics may differ across years and environments because of variations in weather conditions, genetic and environmental interactions, orchard management practices, and crop load.
+
+A second limitation is that storage potential was not measured directly through long-term storage trials. Instead, storage potential was estimated using firmness and DA meter readings. Therefore, the conclusions regarding storage performance should be interpreted as indicators only rather than direct measurements of storage life.
+
+Future research should evaluate these apple varieties across multiple growing seasons and locations to determine whether the observed fruit quality differences are consistent over time and locations. In addition, controlled storage experiments should be conducted to directly measure storage performance and validate the storage potential.
+
+# Conclusion
+Gala exhibited the most balanced combination of fruit quality traits among the varieties evaluated. No clear relationship was found between DA meter readings and SSC. Honeycrisp and Fuji appeared to have the greatest post-harvest storage potential based on firmness and DA meter readings.
