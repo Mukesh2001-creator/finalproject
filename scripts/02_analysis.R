@@ -33,20 +33,38 @@ saveRDS(
 plot1 <- ggplot(
   quality_summary,
   aes(
-    x = mean_ssc,
-    y = reorder(variety, mean_ssc)
+    x = reorder(variety, mean_ssc),
+    y = mean_ssc
   )
 ) +
-  geom_col(fill = "steelblue") +
-  coord_flip() +
+  geom_col(
+    fill = "#2C7FB8",
+    color = "black",   # border around bars
+    width = 0.7
+  ) +
+  geom_text(
+    aes(label = round(mean_ssc, 2)),
+    vjust = -0.4,
+    size = 4
+  ) +
   labs(
-    title = "Average SSC by Variety",
-    x = "SSC (°Brix)",
-    y = "Variety"
-  )
+    title = "Average Soluble Solids Content (SSC) by Apple Variety",
+    x = "Apple Variety",
+    y = "SSC (°Brix)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5),
+    axis.title = element_text(face = "bold"),
+    panel.border = element_rect(
+      color = "black",
+      fill = NA,
+      linewidth = 0.8
+    )
+  ) +
+  expand_limits(y = max(quality_summary$mean_ssc) + 0.5)
 
 plot1
-
 #Save the plot
 ggsave(
   "../output/plot1_ssc.png",
@@ -77,19 +95,39 @@ plot2 <- ggplot(
     y = ssc
   )
 ) +
-  geom_point(alpha = 0.6) +
+  geom_point(
+    color = "#2C7FB8",
+    size = 3,
+    alpha = 0.7
+  ) +
   geom_smooth(
     method = "lm",
-    color = "red"
+    color = "red",
+    fill = "pink",
+    linewidth = 1.2
   ) +
   labs(
     title = "Relationship Between DA Meter Reading and SSC",
     x = "DA Meter Reading",
     y = "SSC (°Brix)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(
+      face = "bold",
+      hjust = 0.5
+    ),
+    axis.title = element_text(
+      face = "bold"
+    ),
+    panel.border = element_rect(
+      color = "black",
+      fill = NA,
+      linewidth = 0.8
+    )
   )
 
 plot2
-
 #Save the plot
 ggsave(
   "../output/plot2_DA_SSC.png",
@@ -123,14 +161,36 @@ plot3 <- ggplot(
   )
 ) +
   geom_point(
-    size = 4,
+    size = 5,
     color = "darkgreen"
   ) +
-  geom_text(vjust = -0.5) +
+  geom_text(
+    vjust = -0.8,
+    size = 4
+  ) +
   labs(
-    title = "Storage Potential of Apple Varieties",
-    x = "Average DA Reading",
+    title = "Post-Harvest Storage Potential of Apple Varieties",
+    x = "Average DA Meter Reading",
     y = "Average Firmness"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(
+      face = "bold",
+      hjust = 0.5
+    ),
+    axis.title = element_text(
+      face = "bold"
+    ),
+    panel.border = element_rect(
+      color = "black",
+      fill = NA,
+      linewidth = 0.8
+    )
+  ) +
+  expand_limits(
+    x = max(storage_summary$mean_da) + 0.02,
+    y = max(storage_summary$mean_firmness) + 0.2
   )
 
 plot3
