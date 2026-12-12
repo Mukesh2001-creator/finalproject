@@ -9,9 +9,9 @@ The repository contains scripts, figures, tables, and reports required to reprod
 
 
 
-- `data/raw/`: Original Excel file (restricted thesis data)
+- `data/raw/`: Original Excel file 
 
-- `data/processed/`: Location where `apple_clean.rds` is generated after running `01_data_cleaning.R` (not included because it is derived from restricted thesis data).   
+- `data/processed/`: Location where `apple_clean.rds` is generated after running `01_data_cleaning.R`  
 
 - `reports/`: R Markdown report (`finalproject.Rmd`)
 
@@ -44,11 +44,10 @@ R packages:
 
 
 
-## Data access
+## Data Access
 
-
-
-The data were collected by members of Dr. Sara Serra's lab at the FREC. The data are part of the author's thesis research; they are not publicly available in this repository. Researchers interested in reproducing the analysis will be provided the data upon request by contacting Mukesh Pant (mqp6087@psu.edu).
+The dataset was collected during the 2026 growing season at the Penn State Fruit Research and Extension Center (FREC) in Biglerville, Pennsylvania.
+The raw dataset is publicly available in this repository under `data/raw/datafinal.xlsx`. The processed dataset can be reproduced by running `scripts/01_data_cleaning.R`.
 
 
 
