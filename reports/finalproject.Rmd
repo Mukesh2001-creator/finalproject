@@ -23,7 +23,8 @@ If a particular variety outperforms other variety in terms of quality parameters
 # **Data Source and Preparation**
 ### Data Source
 The data were collected by our lab members including me at the Penn State Fruit Research and Extension Center (FREC) from apple variety evaluatiuon trial in Biglerville, Pennsylvania, during 2026 growing season. The data were collected from multiple blocks and include fruit quality characteristics from multiple apple varieties.
-The data were entered in Micrsoft Excel and include variables such as cultivars, fruit weight, DA meter reading, firmness, titrable acidity, and soluble sugar content (brix). The dataset is the part of my thesis research, and is private, so it is not publicly available.Researchers interested in reproducing the analysis may request access to the dataset from the author.
+
+The data were entered in Micrsoft Excel and include variables such as cultivars, fruit weight, DA meter reading, firmness, titrable acidity, and soluble sugar content (brix). The dataset is the part of author's thesis research, and is publicly available in the GitHub repository under `data/raw/datafinal.xlsx`.
 
 ### Data Preparation
 Data preparation was completed in the script `01_data_cleaning.R`. 
@@ -88,7 +89,7 @@ Considering all measured quality traits, Gala showed the most balanced combinati
 
 Pearson correlation analysis showed a very weak positive correlation between DA meter reading and SSC (r = `r round(correlation_result$estimate, 3)`). The relationship was not statistically significant (p = `r round(correlation_result$p.value, 3)`).
 
-Therefore, there is a weak relationship between DA meter reading and SSC among the apple varieties included in this study. Although the regression line showed a slight positive trend, the relationship was very weak.
+Therefore, there is no clear relationship between DA meter reading and SSC among the apple varieties included in this study. Although the regression line showed a slight positive trend, the relationship was very weak.
 
 3.Based on average firmness and DA meter readings in **Figure 3**, Honeycrisp showed the greatest post-harvest storage potential, with the highest firmness (7.43) and a relatively high DA meter reading (0.238). Fuji also demonstrated good storage potential because it had a high firmness (7.18) and the highest DA meter reading (0.246). Therefore, Honeycrisp and Fuji are seem to be the best varieties for long-term storage among the varieties evaluated.
 
