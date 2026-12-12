@@ -57,7 +57,7 @@ The raw dataset is publicly available in this repository under `data/raw/datafin
 
 2. Install the required R packages.
 
-3. Obtain `datafinal.xlsx` from the author and place it in `data/raw/`.
+3. Obtain `datafinal.xlsx` from GitHub and place it in `data/raw/`.
 
 4. Run:
 
@@ -82,7 +82,5 @@ The raw dataset is publicly available in this repository under `data/raw/datafin
    This generates the final HTML report.
 
 
-## Notes
 
-Raw data and processed data files are excluded from the repository because they are part of author's thesis research data.
 
