@@ -7,6 +7,9 @@ output:
     toc: true
 ---
 
+# Introduction
+
+This is an apple variety evaluation project that analyzes fruit-quality measurements conducted at the Penn State Fruit Research and Extension Center (FREC), Biglerville, PA, during the 2026 growing season.
 
 # **Question and background**
 
