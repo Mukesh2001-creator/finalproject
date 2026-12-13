@@ -1,5 +1,5 @@
 ---
-title: "Final Project"
+title: "Apple Variety Evaluation Trial"
 author: "Mukesh Pant"
 date: "2026-12-07"
 output:
@@ -7,11 +7,11 @@ output:
     toc: true
 ---
 
-# Introduction
+# **Introduction**
 
 This is an apple variety evaluation project that analyzes fruit-quality measurements conducted at the Penn State Fruit Research and Extension Center (FREC), Biglerville, PA, during the 2026 growing season.
 
-# **Question and background**
+## Question and background
 
 The questions that my data can answer are:
 
