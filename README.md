@@ -57,9 +57,11 @@ The raw dataset is publicly available in this repository under `data/raw/datafin
 
 2. Install the required R packages.
 
-3. Obtain `datafinal.xlsx` from GitHub and place it in `data/raw/`.
+3. Verify that `data/raw/datafinal.xlsx` is present in the cloned repository.
 
-4. Run:
+4. Set the working directory to the `scripts/`. From the project root, run `setwd("scripts")`. This ensures that relative paths used in R scripts work correctly.
+
+5. Run:
 
    `scripts/01_data_cleaning.R`
 
@@ -67,7 +69,7 @@ The raw dataset is publicly available in this repository under `data/raw/datafin
 
    `data/processed/apple_clean.rds`
 
-5. Run:
+6. Run:
 
    `scripts/02_analysis.R`
 
@@ -75,11 +77,13 @@ The raw dataset is publicly available in this repository under `data/raw/datafin
 
    `output/`
 
-6. Knit:
+7. Knit:
 
    `reports/finalproject.Rmd`
 
    This generates the final HTML report.
+
+8. Verify that the HTML report contains all three figures, two tables, results, and discussion.
 
 
 
